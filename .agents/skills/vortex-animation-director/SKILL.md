@@ -159,7 +159,7 @@ For complete production requests, guide the work from brief and visual bible thr
 
 ## Rendering workflow
 
-Use Blender for local 3D scene creation and rendering of still images and animation frames. Use FFmpeg for video assembly, encoding, audio, subtitles, and finishing; use ffprobe to inspect and verify exported media. Detect required executables before promising execution, check process exit codes and logs, and verify that the expected output file is non-empty and technically readable. Follow the [creative-rendering-workflow.md](references/creative-rendering-workflow.md) reference for safe execution, recovery, and delivery checks.
+Use Blender for local 3D scene creation and rendering of still images and animation frames. Use FFmpeg for video assembly, encoding, audio, subtitles, and finishing; use ffprobe to inspect and verify exported media. Detect required executables before promising execution, check process exit codes and logs, and verify that the expected output file is non-empty and technically readable. Follow the [creative-rendering-workflow.md](references/creative-rendering-workflow.md) reference for safe execution, recovery, and delivery checks. The skill package includes `scripts/vortex_render_pipeline.py` for local preflight, rendering an authored `.blend` scene, MP4 assembly, and ffprobe verification when process execution is available.
 
 ## Hybrid production workflow
 

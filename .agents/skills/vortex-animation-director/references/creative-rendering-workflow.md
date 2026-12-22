@@ -122,3 +122,19 @@ Before reporting delivery, check:
 - Clear distinction between completed render, preview, project file, prompt, and handoff.
 
 If any check fails, say what failed and what remains. Do not label an unverified output as final.
+
+
+## 7. Repeatable command-line helper
+
+The skill package includes `scripts/vortex_render_pipeline.py`, a Python standard-library CLI. It orchestrates an existing Blender scene, numbered PNG output, FFmpeg assembly, and ffprobe verification; it does not install software or create a complete 3D scene from text.
+
+```bash
+python scripts/vortex_render_pipeline.py preflight
+python scripts/vortex_render_pipeline.py render project.blend --mode animation --start 1 --end 120 --fps 30 --width 1920 --height 1080 --output renders/frames
+python scripts/vortex_render_pipeline.py assemble renders/frames --fps 30 --output renders/final.mp4
+python scripts/vortex_render_pipeline.py verify renders/final.mp4 --width 1920 --height 1080
+```
+
+For a still, use `render project.blend --mode still --frame 1 --output renders/still`. Add `--audio narration.wav` to `assemble` when needed. Existing videos are not overwritten unless `--overwrite` is passed. The helper logs process output and verifies expected frames and the final file are non-empty.
+
+The agent must first author or obtain the Blender scene, models, materials, animation, and assets; then run the helper. Local orchestration requires host-agent permission to execute processes and installed Blender, FFmpeg, and ffprobe binaries. Otherwise provide a production-ready handoff and state the limitation. Offline unit tests do not require these binaries.
