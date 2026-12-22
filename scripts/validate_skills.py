@@ -1,79 +1,121 @@
 #!/usr/bin/env python3
-"""Validate VORTEX SKILLS metadata and required distribution manifests."""
-
+"""Validate VORTEX SKILLS metadata, mirrors, references, and manifests."""
 from __future__ import annotations
-
 import json
 import re
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-errors: list[str] = []
-
+ERRORS: list[str] = []
+SKILL_PATHS = [
+    "skills/vortex-animation-director/SKILL.md",
+    "plugins/vortex-animation-director/skills/vortex-animation-director/SKILL.md",
+    ".agents/skills/vortex-animation-director/SKILL.md",
+]
+REFERENCE_PATHS = [
+    "skills/vortex-animation-director/references/visual-style-guide.md",
+    "plugins/vortex-animation-director/skills/vortex-animation-director/references/visual-style-guide.md",
+    ".agents/skills/vortex-animation-director/references/visual-style-guide.md",
+]
+REFERENCE_LINK = "references/visual-style-guide.md"
 
 def fail(message: str) -> None:
-    errors.append(message)
-
+    ERRORS.append(message)
 
 def read_text(relative: str) -> str:
     path = ROOT / relative
     if not path.is_file():
         fail(f"Missing required file: {relative}")
         return ""
-    return path.read_text(encoding="utf-8")
+    try:
+        return path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        fail(f"Cannot read {relative}: {exc}")
+        return ""
 
-
-def validate_skill(relative: str) -> None:
+def validate_skill(relative: str) -> str:
     text = read_text(relative)
     if not text:
-        return
+        return ""
     match = re.match(r"\A---\s*\n(.*?)\n---\s*\n", text, re.DOTALL)
     if not match:
-        fail(f"{relative}: missing YAML front matter")
-        return
+        fail(f"{relative}: missing or malformed YAML front matter")
+        return text
     front = match.group(1)
-    name = re.search(r"(?m)^name:\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*$", front)
+    name_match = re.search(r"(?m)^name:\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*$", front)
     description = re.search(r"(?m)^description:\s*(\S.*)$", front)
-    if not name:
+    if not name_match:
         fail(f"{relative}: name must be lowercase kebab-case")
-    if not description or len(description.group(1).strip()) < 20:
-        fail(f"{relative}: description is missing or too short")
+    else:
+        name = name_match.group(1)
+        if name != Path(relative).parent.name:
+            fail(f"{relative}: front matter name '{name}' must match its folder")
+        if len(name) > 64:
+            fail(f"{relative}: name exceeds 64 characters")
+    if not description or not (20 <= len(description.group(1).strip()) <= 1024):
+        fail(f"{relative}: description must be between 20 and 1024 characters")
     if len(text.splitlines()) < 30:
         fail(f"{relative}: skill instructions look unexpectedly short")
-
+    if REFERENCE_LINK not in text:
+        fail(f"{relative}: must reference {REFERENCE_LINK}")
+    return text
 
 def validate_json(relative: str) -> dict:
+    content = read_text(relative)
+    if not content:
+        return {}
     try:
-        return json.loads(read_text(relative))
-    except (json.JSONDecodeError, OSError) as exc:
+        value = json.loads(content)
+    except json.JSONDecodeError as exc:
         fail(f"{relative}: invalid JSON ({exc})")
         return {}
+    if not isinstance(value, dict):
+        fail(f"{relative}: top-level JSON value must be an object")
+        return {}
+    return value
 
+skill_texts = [validate_skill(path) for path in SKILL_PATHS]
+if all(skill_texts) and len(set(skill_texts)) != 1:
+    fail("The three distributed SKILL.md files must be byte-for-byte identical")
+
+reference_texts = [read_text(path) for path in REFERENCE_PATHS]
+if all(reference_texts) and len(set(reference_texts)) != 1:
+    fail("The three visual-style-guide.md files must be byte-for-byte identical")
 
 marketplace = validate_json(".claude-plugin/marketplace.json")
 plugin = validate_json("plugins/vortex-animation-director/.claude-plugin/plugin.json")
-
 if marketplace:
     if marketplace.get("name") != "vortex-skills":
         fail("Marketplace name must be vortex-skills")
     entries = marketplace.get("plugins")
-    if not isinstance(entries, list) or not entries:
-        fail("Marketplace must declare at least one plugin")
-    elif not any(item.get("name") == "vortex-animation-director" for item in entries):
-        fail("Marketplace is missing vortex-animation-director")
-
+    valid_entry = isinstance(entries, list) and any(
+        isinstance(item, dict)
+        and item.get("name") == "vortex-animation-director"
+        and item.get("source") == "./plugins/vortex-animation-director"
+        for item in entries
+    )
+    if not valid_entry:
+        fail("Marketplace must declare vortex-animation-director with the correct local source")
 if plugin and plugin.get("name") != "vortex-animation-director":
     fail("Plugin manifest name does not match the marketplace entry")
 
-validate_skill("skills/vortex-animation-director/SKILL.md")
-validate_skill("plugins/vortex-animation-director/skills/animation-director/SKILL.md")
-validate_skill(".agents/skills/vortex-animation-director/SKILL.md")
+readme = read_text("README.md")
+changelog = read_text("CHANGELOG.md")
+entries = marketplace.get("plugins", []) if marketplace else []
+marketplace_version = entries[0].get("version") if entries and isinstance(entries[0], dict) else None
+plugin_version = plugin.get("version") if plugin else None
+if not marketplace_version or marketplace_version != plugin_version:
+    fail("Marketplace and plugin manifest versions must match")
+else:
+    if f"**Current release:** {marketplace_version}" not in readme:
+        fail("README current release must match manifest version")
+    if f"## [{marketplace_version}]" not in changelog:
+        fail("CHANGELOG must contain a heading for the current release")
 
-if errors:
+if ERRORS:
     print("VORTEX SKILLS validation failed:")
-    for error in errors:
+    for error in ERRORS:
         print(f"- {error}")
     sys.exit(1)
-
 print("VORTEX SKILLS validation passed.")
