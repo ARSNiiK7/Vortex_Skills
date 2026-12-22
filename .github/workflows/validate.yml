@@ -23,3 +23,5 @@ jobs:
         run: python scripts/validate_skills.py
       - name: Test creative and rendering workflow
         run: python scripts/test_creative_rendering.py
+      - name: Test render helper without external binaries
+        run: python -m unittest scripts/test_render_pipeline.py
