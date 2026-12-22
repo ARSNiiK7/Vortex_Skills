@@ -1,7 +1,7 @@
 {
   "name": "vortex-animation-director",
-  "version": "0.1.1",
-  "description": "A production-minded animation director for concepts, storyboards, motion design, and image/video prompts.",
+  "version": "0.2.0",
+  "description": "A production-ready creative director skill with Creative Studio workflows, local Blender rendering, FFmpeg post-production, and conditional Hybrid production.",
   "author": {
     "name": "VORTEX SKILLS"
   },
@@ -12,6 +12,10 @@
     "motion-design",
     "video",
     "image-prompts",
-    "creative"
+    "creative",
+    "blender",
+    "ffmpeg",
+    "rendering",
+    "hybrid-production"
   ]
 }

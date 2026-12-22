@@ -5,7 +5,7 @@
 VORTEX SKILLS is an open collection of reusable workflows for creative production, animation, video, image-making, software development, web development, and other useful work. Skills are designed to be portable, explicit, and easy to inspect before installation.
 
 - **Project:** VORTEX SKILLS
-- **Current release:** 0.1.1
+- **Current release:** 0.2.0
 - **License:** Apache-2.0
 - **Primary language:** English
 - **First skill:** VORTEX Animation Director
@@ -16,7 +16,7 @@ VORTEX SKILLS is an open collection of reusable workflows for creative productio
 
 | Skill | Purpose | Status |
 |---|---|---|
-| [VORTEX Animation Director](./skills/vortex-animation-director/) | Animation direction, storyboards, motion design, and production-ready image/video prompts | Available |
+| [VORTEX Animation Director](./skills/vortex-animation-director/) | Creative Studio workflow, animation direction, storyboards, Blender rendering, FFmpeg post-production, and conditional Hybrid production | Available |
 
 ## Install
 
@@ -70,6 +70,7 @@ docs/                           Installation and contribution guides
 
 - [x] Establish the VORTEX SKILLS repository structure.
 - [x] Publish the first skill: VORTEX Animation Director.
+- [x] Expand VORTEX Animation Director with Creative Studio, local rendering, and Hybrid production workflows.
 - [ ] Add specialist skills for video, image, creative work, development, and web development.
 - [x] Add automated validation for skill metadata, mirrored references, and distribution manifests.
 - [ ] Publish versioned release bundles and checksums.

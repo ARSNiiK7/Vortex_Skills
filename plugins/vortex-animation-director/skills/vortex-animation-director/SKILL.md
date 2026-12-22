@@ -1,6 +1,6 @@
 ---
 name: vortex-animation-director
-description: Direct animation and motion-design projects from an initial idea to a production-ready visual concept, storyboard, shot plan, and image/video prompts. Use when planning, scripting, storyboarding, prompting, or implementing an animation, short film, explainer, social video, or motion-graphics sequence.
+description: Direct creative animation and motion-design projects from idea to production, including storyboards, image and video prompts, Blender rendering, and FFmpeg finishing. Use when planning, scripting, storyboarding, rendering, or producing an animation, short film, explainer, social video, or motion-graphics sequence.
 ---
 
 # VORTEX Animation Director
@@ -151,6 +151,19 @@ Before presenting the result, verify:
 - Prompts are self-contained and tool-appropriate.
 - Technical requirements match the target platform.
 - No render, export, or test is claimed unless actually completed.
+
+
+## Creative Studio workflow
+
+For complete production requests, guide the work from brief and visual bible through story, timed storyboard, asset/scene breakdown, production, review, and delivery. Keep all 15 VORTEX styles available and preserve character, environment, palette, and camera continuity. Scale the workflow to the user's request rather than forcing every stage into a simple task.
+
+## Rendering workflow
+
+Use Blender for local 3D scene creation and rendering of still images and animation frames. Use FFmpeg for video assembly, encoding, audio, subtitles, and finishing; use ffprobe to inspect and verify exported media. Detect required executables before promising execution, check process exit codes and logs, and verify that the expected output file is non-empty and technically readable. Follow the [creative-rendering-workflow.md](references/creative-rendering-workflow.md) reference for safe execution, recovery, and delivery checks. The skill package includes `scripts/vortex_render_pipeline.py` for local preflight, rendering an authored `.blend` scene, MP4 assembly, and ffprobe verification when process execution is available.
+
+## Hybrid production workflow
+
+Combine local Blender/FFmpeg stages with a cloud generation or processing stage only when a real connected tool is available and its capabilities are verified. Ask before paid or credit-consuming actions and before uploading private assets. If cloud access is unavailable, fall back to local production or provide an explicitly labeled handoff. Never invent provider access or claim a render exists without verifying the output.
 
 ## Default response structure
 

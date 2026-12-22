@@ -2,6 +2,19 @@
 
 All notable changes to VORTEX SKILLS are documented here.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added a complete Creative Studio workflow from brief and visual direction through storyboard, asset breakdown, production, review, and delivery.
+- Added local Blender scene creation and still-image/animation rendering guidance.
+- Added FFmpeg post-production and ffprobe-based output verification.
+- Added conditional Hybrid production rules for verified, authorized cloud tools with local fallback.
+- Added a mirrored production reference and automated acceptance coverage for all distributed copies.
+
+### Improved
+- Clarified executable discovery, safe path handling, process exit-code checks, resumable frame rendering, output validation, and truthful delivery reporting.
+- Preserved the existing 15 VORTEX visual styles and style guide.
+
 ## [0.1.1] - 2026-12-22
 
 ### Fixed
