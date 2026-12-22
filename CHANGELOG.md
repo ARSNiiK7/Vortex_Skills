@@ -2,6 +2,17 @@
 
 All notable changes to VORTEX SKILLS are documented here.
 
+## [0.1.1] - 2026-12-22
+
+### Fixed
+- Added explicit links to the VORTEX visual-style reference in every distributed skill copy.
+- Mirrored the visual-style reference into the Claude Code plugin and Codex skill packages.
+- Aligned the Claude Code plugin skill directory name with its Agent Skills front-matter name.
+- Expanded validation to check mirrored skill/reference parity, reference presence, folder/name consistency, marketplace source, and release-version consistency.
+
+### Improved
+- Updated repository release metadata to 0.1.1.
+
 ## [0.1.0] - 2026-12-22
 
 ### Added
