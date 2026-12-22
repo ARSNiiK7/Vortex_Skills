@@ -9,7 +9,12 @@ SKILLS = [
     ROOT / "plugins/vortex-animation-director/skills/vortex-animation-director/SKILL.md",
     ROOT / ".agents/skills/vortex-animation-director/SKILL.md",
 ]
-SUPPORT_SCRIPTS = [\n    ROOT / "skills/vortex-animation-director/scripts/vortex_render_pipeline.py",\n    ROOT / "plugins/vortex-animation-director/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",\n    ROOT / ".agents/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",\n]\nGUIDES = [
+SUPPORT_SCRIPTS = [
+    ROOT / "skills/vortex-animation-director/scripts/vortex_render_pipeline.py",
+    ROOT / "plugins/vortex-animation-director/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",
+    ROOT / ".agents/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",
+]
+GUIDES = [
     ROOT / "skills/vortex-animation-director/references/creative-rendering-workflow.md",
     ROOT / "plugins/vortex-animation-director/skills/vortex-animation-director/references/creative-rendering-workflow.md",
     ROOT / ".agents/skills/vortex-animation-director/references/creative-rendering-workflow.md",
@@ -22,7 +27,7 @@ REQUIRED_SKILL_SECTIONS = (
 )
 REQUIRED_GUIDE_TERMS = (
     "Blender", "FFmpeg", "ffprobe", "exit code", "output file",
-    "temporary", "cloud", "fallback", "audio", "resolution", "image", "vortex_render_pipeline.py",
+    "temporary", "cloud", "fallback", "audio", "resolution", "image", "vortex_render_pipeline.py", "vortex_render_pipeline.py",
 )
 
 def main() -> int:
@@ -37,7 +42,10 @@ def main() -> int:
         for marker in REQUIRED_SKILL_SECTIONS:
             if marker not in skill_texts[0]:
                 errors.append(f"SKILL.md is missing required marker: {marker}")
-        support_texts = [path.read_text(encoding="utf-8") for path in SUPPORT_SCRIPTS]\n        if len(set(support_texts)) != 1:\n            errors.append("Distributed render helper copies are not identical")\n        guide_texts = [path.read_text(encoding="utf-8") for path in GUIDES]
+        support_texts = [path.read_text(encoding="utf-8") for path in SUPPORT_SCRIPTS]
+        if len(set(support_texts)) != 1:
+            errors.append("Distributed render helper copies are not identical")
+        guide_texts = [path.read_text(encoding="utf-8") for path in GUIDES]
         if len(set(guide_texts)) != 1:
             errors.append("Distributed creative-rendering references are not identical")
         for term in REQUIRED_GUIDE_TERMS:
