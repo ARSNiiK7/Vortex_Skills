@@ -12,7 +12,7 @@ class PipelineTests(unittest.TestCase):
   self.assertIn("s.frame_set(7)",e); self.assertIn("write_still=True",e)
  def test_ffmpeg_sequence_and_no_overwrite(self):
   c=PIPE.ffmpeg_command("ffmpeg",Path("frames"),Path("final.mp4"),30)
-  self.assertIn("frame_%04d.png",c); self.assertIn("-n",c); self.assertNotIn("-y",c)
+  self.assertTrue(any(x.endswith("frame_%04d.png") for x in c)); self.assertIn("-n",c); self.assertNotIn("-y",c)
  def test_optional_audio_is_mapped(self):
   c=PIPE.ffmpeg_command("ffmpeg",Path("frames"),Path("final.mp4"),30,audio=Path("voice track.wav"))
   self.assertIn("voice track.wav",c); self.assertIn("1:a:0?",c); self.assertIn("-shortest",c)
