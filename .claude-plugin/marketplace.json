@@ -10,8 +10,8 @@
     {
       "name": "vortex-animation-director",
       "source": "./plugins/vortex-animation-director",
-      "description": "Professional animation direction, storyboards, motion design, and production-ready prompts.",
-      "version": "0.1.1"
+      "description": "Creative Studio workflow, professional animation direction, Blender rendering, FFmpeg post-production, and Hybrid production.",
+      "version": "0.2.0"
     }
   ]
 }

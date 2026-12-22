@@ -152,6 +152,19 @@ Before presenting the result, verify:
 - Technical requirements match the target platform.
 - No render, export, or test is claimed unless actually completed.
 
+
+## Creative Studio workflow
+
+For complete production requests, guide the work from brief and visual bible through story, timed storyboard, asset/scene breakdown, production, review, and delivery. Keep all 15 VORTEX styles available and preserve character, environment, palette, and camera continuity. Scale the workflow to the user's request rather than forcing every stage into a simple task.
+
+## Rendering workflow
+
+Use Blender for local 3D scene creation and rendering. Use FFmpeg for media assembly, encoding, audio, subtitles, and finishing; use ffprobe to inspect and verify exported media. Detect required executables before promising execution, check process exit codes and logs, and verify that the expected output file is non-empty and technically readable. Follow the Creative Studio and Rendering workflow reference for safe execution, recovery, and delivery checks.
+
+## Hybrid production workflow
+
+Combine local Blender/FFmpeg stages with a cloud generation or processing stage only when a real connected tool is available and its capabilities are verified. Ask before paid or credit-consuming actions and before uploading private assets. If cloud access is unavailable, fall back to local production or provide an explicitly labeled handoff. Never invent provider access or claim a render exists without verifying the output.
+
 ## Default response structure
 
 Use only the sections that add value. For a full production request, prefer:

@@ -19,6 +19,12 @@ REFERENCE_PATHS = [
     ".agents/skills/vortex-animation-director/references/visual-style-guide.md",
 ]
 REFERENCE_LINK = "references/visual-style-guide.md"
+RENDERING_REFERENCE_PATHS = [
+    "skills/vortex-animation-director/references/creative-rendering-workflow.md",
+    "plugins/vortex-animation-director/skills/vortex-animation-director/references/creative-rendering-workflow.md",
+    ".agents/skills/vortex-animation-director/references/creative-rendering-workflow.md",
+]
+RENDERING_REFERENCE_LINK = "references/creative-rendering-workflow.md"
 
 def fail(message: str) -> None:
     ERRORS.append(message)
@@ -59,6 +65,8 @@ def validate_skill(relative: str) -> str:
         fail(f"{relative}: skill instructions look unexpectedly short")
     if REFERENCE_LINK not in text:
         fail(f"{relative}: must reference {REFERENCE_LINK}")
+    if RENDERING_REFERENCE_LINK not in text:
+        fail(f"{relative}: must reference {RENDERING_REFERENCE_LINK}")
     return text
 
 def validate_json(relative: str) -> dict:
@@ -82,6 +90,15 @@ if all(skill_texts) and len(set(skill_texts)) != 1:
 reference_texts = [read_text(path) for path in REFERENCE_PATHS]
 if all(reference_texts) and len(set(reference_texts)) != 1:
     fail("The three visual-style-guide.md files must be byte-for-byte identical")
+
+rendering_reference_texts = [read_text(path) for path in RENDERING_REFERENCE_PATHS]
+if all(rendering_reference_texts) and len(set(rendering_reference_texts)) != 1:
+    fail("The three creative-rendering-workflow.md files must be byte-for-byte identical")
+if all(rendering_reference_texts):
+    required_rendering_terms = ("Blender", "FFmpeg", "ffprobe", "Hybrid", "exit code", "output file", "temporary", "cloud", "fallback", "audio", "resolution")
+    for term in required_rendering_terms:
+        if term.casefold() not in rendering_reference_texts[0].casefold():
+            fail(f"Creative rendering reference is missing required term: {term}")
 
 marketplace = validate_json(".claude-plugin/marketplace.json")
 plugin = validate_json("plugins/vortex-animation-director/.claude-plugin/plugin.json")
