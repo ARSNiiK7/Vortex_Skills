@@ -105,7 +105,7 @@ if all(rendering_reference_texts):
         if term.casefold() not in rendering_reference_texts[0].casefold():
             fail(f"Creative rendering reference is missing required term: {term}")
 
-helper_texts = [read_text(path) for path in RENDER_HELPER_PATHS]\nif all(helper_texts) and len(set(helper_texts)) != 1:\n    fail("The three vortex_render_pipeline.py helpers must be byte-for-byte identical")\n\nhelper_texts = [read_text(path) for path in RENDER_HELPER_PATHS]
+helper_texts = [read_text(path) for path in RENDER_HELPER_PATHS]
 if all(helper_texts) and len(set(helper_texts)) != 1:
     fail("The three vortex_render_pipeline.py helpers must be byte-for-byte identical")
 
