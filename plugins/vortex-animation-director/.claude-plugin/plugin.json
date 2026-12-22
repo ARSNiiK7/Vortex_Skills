@@ -1,0 +1,17 @@
+{
+  "name": "vortex-animation-director",
+  "version": "0.1.0",
+  "description": "A production-minded animation director for concepts, storyboards, motion design, and image/video prompts.",
+  "author": {
+    "name": "VORTEX SKILLS"
+  },
+  "license": "Apache-2.0",
+  "keywords": [
+    "animation",
+    "storyboard",
+    "motion-design",
+    "video",
+    "image-prompts",
+    "creative"
+  ]
+}
