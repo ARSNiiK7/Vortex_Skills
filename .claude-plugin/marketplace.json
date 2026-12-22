@@ -1,0 +1,17 @@
+{
+  "name": "vortex-skills",
+  "owner": {
+    "name": "VORTEX SKILLS"
+  },
+  "metadata": {
+    "description": "A growing library of practical, high-quality AI skills by VORTEX."
+  },
+  "plugins": [
+    {
+      "name": "vortex-animation-director",
+      "source": "./plugins/vortex-animation-director",
+      "description": "Professional animation direction, storyboards, motion design, and production-ready prompts.",
+      "version": "0.1.0"
+    }
+  ]
+}
