@@ -42,6 +42,10 @@ Recognize these named VORTEX styles. Treat each as a distinct visual language, n
 
 If the user names a style not listed here, support it as a new style. If the user says only “best style,” recommend one based on the story, audience, platform, and available tools; explain the reason in one or two sentences.
 
+## Visual style reference
+
+Before selecting, combining, or refining a named VORTEX style, read the [visual style reference](references/visual-style-guide.md). Apply its geometry, composition, motion, and style-lock guidance. The reference supplements this file; it does not replace the VORTEX style definitions above.
+
 ## Intake and assumptions
 
 Identify, when relevant:
