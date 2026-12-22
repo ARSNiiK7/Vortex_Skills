@@ -6,7 +6,7 @@ All notable changes to VORTEX SKILLS are documented here.
 
 ### Added
 - Added a complete Creative Studio workflow from brief and visual direction through storyboard, asset breakdown, production, review, and delivery.
-- Added local Blender scene creation and rendering guidance.
+- Added local Blender scene creation and still-image/animation rendering guidance.
 - Added FFmpeg post-production and ffprobe-based output verification.
 - Added conditional Hybrid production rules for verified, authorized cloud tools with local fallback.
 - Added a mirrored production reference and automated acceptance coverage for all distributed copies.

@@ -18,7 +18,7 @@ For a small request, compress these steps instead of forcing a lengthy productio
 
 ## 2. Local rendering with Blender
 
-Blender is the local 3D scene-authoring and rendering engine. Use it only when the executable is installed and accessible in the current environment.
+Blender is the local 3D scene-authoring and rendering engine for both still images and animation frames. Use it only when the executable is installed and accessible in the current environment.
 
 ### Preflight
 
@@ -36,11 +36,11 @@ Blender is the local 3D scene-authoring and rendering engine. Use it only when t
 ### Scene and render execution
 
 - Use Blender background mode for repeatable automated work where an interactive UI is unnecessary. Use a Blender Python script to create or update scene objects, materials, cameras, lights, animation, and render settings.
-- Configure frame range, frame rate, resolution, output format, color management, transparency, samples, denoising, and render engine explicitly. Do not rely on defaults for delivery-critical settings.
+- Configure frame range, frame rate, resolution, still-image or animation output format, color management, transparency, samples, denoising, and render engine explicitly. For a still image, set a single frame and the requested image format; for animation, define the full frame range. Do not rely on defaults for delivery-critical settings.
 - Make a low-resolution or low-sample preview first when practical. Obtain review before expensive final rendering when the user expects to approve the look.
 - For longer animations, render numbered image sequences when practical. This allows interrupted work to resume from verified frames and prevents a single interrupted encode from destroying all progress.
 - Choose CPU or GPU rendering only after checking what Blender reports as available. If GPU setup fails, explain the issue and offer CPU fallback with realistic time/quality trade-offs.
-- Capture the process exit code and logs. A zero exit code alone is not proof of success: verify expected frame or project outputs exist and are non-empty.
+- Capture the process exit code and logs. A zero exit code alone is not proof of success: verify expected image/frame or project outputs exist, are non-empty, and can be opened or inspected.
 
 ### Failure recovery
 
@@ -77,7 +77,7 @@ After encoding:
 1. Check the FFmpeg process exit code and inspect stderr/log output for errors.
 2. Confirm the expected output file exists and is non-empty.
 3. Run ffprobe and parse its output to confirm duration, dimensions, frame rate, video codec, audio streams, and container as applicable.
-4. Compare inspected properties with the requested deliverable. Check that audio is present and has plausible duration when audio was requested.
+4. Compare inspected properties with the requested deliverable. For still images, verify the expected image file, dimensions, format, and readability with an available image-inspection tool. Check that audio is present and has plausible duration when audio was requested.
 5. Optionally decode a sample or the full output to detect corruption when the environment and time budget allow.
 6. Mark the task complete only after these checks pass. Otherwise report the exact failed check and retain useful intermediate files for recovery.
 
@@ -116,7 +116,7 @@ Before reporting delivery, check:
 - Story, pacing, shot order, and requested runtime.
 - Character, environment, material, and style continuity.
 - Camera and subject motion; lighting and composition.
-- Correct resolution, aspect ratio, frame rate, codec, container, and audio.
+- Correct still-image format and dimensions, or video resolution, aspect ratio, frame rate, codec, container, and audio.
 - File existence, non-zero size, successful process exit codes, and ffprobe readability.
 - No silent source overwrite, missing asset, unapproved upload, or unapproved paid action.
 - Clear distinction between completed render, preview, project file, prompt, and handoff.

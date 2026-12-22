@@ -22,7 +22,7 @@ REQUIRED_SKILL_SECTIONS = (
 )
 REQUIRED_GUIDE_TERMS = (
     "Blender", "FFmpeg", "ffprobe", "exit code", "output file",
-    "temporary", "cloud", "fallback", "audio", "resolution",
+    "temporary", "cloud", "fallback", "audio", "resolution", "image",
 )
 
 def main() -> int:
