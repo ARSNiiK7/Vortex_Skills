@@ -24,7 +24,12 @@ RENDERING_REFERENCE_PATHS = [
     "plugins/vortex-animation-director/skills/vortex-animation-director/references/creative-rendering-workflow.md",
     ".agents/skills/vortex-animation-director/references/creative-rendering-workflow.md",
 ]
-RENDERING_REFERENCE_LINK = "references/creative-rendering-workflow.md"\nRENDER_HELPER_PATHS = [\n    "skills/vortex-animation-director/scripts/vortex_render_pipeline.py",\n    "plugins/vortex-animation-director/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",\n    ".agents/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",\n]
+RENDERING_REFERENCE_LINK = "references/creative-rendering-workflow.md"
+RENDER_HELPER_PATHS = [
+    "skills/vortex-animation-director/scripts/vortex_render_pipeline.py",
+    "plugins/vortex-animation-director/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",
+    ".agents/skills/vortex-animation-director/scripts/vortex_render_pipeline.py",
+]
 
 def fail(message: str) -> None:
     ERRORS.append(message)
@@ -100,7 +105,11 @@ if all(rendering_reference_texts):
         if term.casefold() not in rendering_reference_texts[0].casefold():
             fail(f"Creative rendering reference is missing required term: {term}")
 
-helper_texts = [read_text(path) for path in RENDER_HELPER_PATHS]\nif all(helper_texts) and len(set(helper_texts)) != 1:\n    fail("The three vortex_render_pipeline.py helpers must be byte-for-byte identical")\n\nmarketplace = validate_json(".claude-plugin/marketplace.json")
+helper_texts = [read_text(path) for path in RENDER_HELPER_PATHS]\nif all(helper_texts) and len(set(helper_texts)) != 1:\n    fail("The three vortex_render_pipeline.py helpers must be byte-for-byte identical")\n\nhelper_texts = [read_text(path) for path in RENDER_HELPER_PATHS]
+if all(helper_texts) and len(set(helper_texts)) != 1:
+    fail("The three vortex_render_pipeline.py helpers must be byte-for-byte identical")
+
+marketplace = validate_json(".claude-plugin/marketplace.json")
 plugin = validate_json("plugins/vortex-animation-director/.claude-plugin/plugin.json")
 if marketplace:
     if marketplace.get("name") != "vortex-skills":
